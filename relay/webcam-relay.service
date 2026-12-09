@@ -1,0 +1,20 @@
+[Unit]
+Description=Webcam Relay for Minecraft
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+LoadCredential=relay.crt:/etc/webcam-relay/relay.crt
+LoadCredential=relay.key:/etc/webcam-relay/relay.key
+LoadCredential=rooms.properties:/etc/webcam-relay/rooms.properties
+ExecStart=/usr/local/bin/webcam-relay ${CREDENTIALS_DIRECTORY}/relay.crt ${CREDENTIALS_DIRECTORY}/relay.key ${CREDENTIALS_DIRECTORY}/rooms.properties 0.0.0.0:25454
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

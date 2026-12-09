@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "ru.webcamrelay.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["WebcamHudMixin", "StatusWidgetMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

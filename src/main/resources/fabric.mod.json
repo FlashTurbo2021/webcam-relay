@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "webcam_relay",
+  "version": "${version}",
+  "name": "Webcam Relay",
+  "description": "Use Webcam with a private external relay on Minecraft servers without Webcam.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ru.webcamrelay.client.RelayMod"
+    ],
+    "modmenu": [
+      "ru.webcamrelay.client.RelayModMenu"
+    ]
+  },
+  "mixins": ["webcam_relay.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "webcam": "4.4.1-26.3"
+  },
+  "suggests": {
+    "modmenu": ">=21.0.0"
+  }
+}

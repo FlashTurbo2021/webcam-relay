@@ -1,0 +1,17 @@
+.gradle/
+build/
+run/
+relay.p12
+relay.crt
+members.properties
+
+relay/target/
+relay.key
+
+/config/
+/logs/
+rooms.properties
+*.key
+*.p12
+.env
+.env.*

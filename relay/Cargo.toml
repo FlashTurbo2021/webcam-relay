@@ -1,0 +1,16 @@
+[package]
+name = "webcam-relay"
+version = "1.1.0"
+edition = "2024"
+rust-version = "1.89"
+
+[dependencies]
+rustls = { version = "0.23.48", default-features = false, features = ["ring", "std"] }
+subtle = "2.6.1"
+tokio = { version = "1.54.1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring"] }
+uuid = "1.29.2"
+
+[profile.release]
+strip = true
+lto = "thin"
